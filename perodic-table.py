@@ -18,16 +18,16 @@ def load_data():
         data = response.json()['elements']
         df = pd.DataFrame(data)
         
-        # Clean up category names
+       
         df['category'] = df['category'].str.replace('unknown, probably ', '')
         df['category'] = df['category'].str.replace('unknown, predicted to be ', '')
         df['category'] = df['category'].apply(lambda x: x if pd.notnull(x) else 'unknown properties')
         
-        # Define synthetic elements
+        
         synthetic_nums = [43, 61] + list(range(95, 119))
         df['Nature'] = df['number'].apply(lambda x: 'Synthetic' if x in synthetic_nums else 'Naturally Occurring')
         
-        # Injecting Oxidation State Data
+        
         ox_states = {
             'H': '1, -1', 'He': '0', 'Li': '1', 'Be': '2', 'B': '3', 'C': '4, 2, -4', 'N': '5, 4, 3, 2, 1, -1, -2, -3',
             'O': '-2, -1', 'F': '-1', 'Ne': '0', 'Na': '1', 'Mg': '2', 'Al': '3', 'Si': '4, -4', 'P': '5, 3, -3',
@@ -103,9 +103,6 @@ def get_csv_download_link(df, filename="periodic_table.csv", text="Download Data
     b64 = base64.b64encode(csv.encode()).decode()
     return f'<a href="data:file/csv;base64,{b64}" download="{filename}" class="stButton" style="display:inline-block; padding:0.5em 1em; background-color:#FF4B4B; color:white; border-radius:4px; text-decoration:none;">{text}</a>'
 
-# ==========================================
-# MAIN STREAMLIT APP UI
-# ==========================================
 st.set_page_config(page_title="Interactive Digital Periodic Table", page_icon="🧪", layout="wide", initial_sidebar_state="expanded")
 
 with st.spinner("Initializing Periodic Table Data..."):
@@ -128,10 +125,7 @@ st.sidebar.success("👨‍💻 **Made by:** \n\n Ajayrajsinh, Samarth, and Sumi
 
 # --- VIEWS ---
 if menu == "Table View & Search":
-    
-    # ---------------------------------------------------------
-    # CLICKABLE ELEMENT LOGIC: Renders ABOVE the table
-    # ---------------------------------------------------------
+ 
     params = st.query_params
     clicked_element = params.get("element")
     
@@ -175,9 +169,7 @@ if menu == "Table View & Search":
             
         st.markdown("---")
 
-    # ---------------------------------------------------------
-    # RENDER THE SEARCH & TABLE 
-    # ---------------------------------------------------------
+ 
     col1, col2, col3, col4 = st.columns([2, 1, 1, 1])
     with col1: search_term = st.text_input("🔍 Search by Name, Symbol, or Atomic Number", "")
     with col2: filter_cat = st.selectbox("Filter Category", ["All"] + sorted(df['category'].dropna().unique().tolist()))
